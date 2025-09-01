@@ -83,3 +83,33 @@ main{
   color: var(--muted);
   border-top: 1px solid #1f2937;
 }
+
+/* Subtle entry animation for the main card */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    filter: brightness(0.98) saturate(0.98);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: none;
+  }
+}
+
+.animate-pop {
+  animation: pop-in .6s cubic-bezier(.22,.61,.36,1) both;
+  will-change: transform, opacity;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop {
+    animation: none;
+  }
+}
